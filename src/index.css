@@ -1,0 +1,256 @@
+/* Fonts loaded via <link> in index.html — Space Grotesk primary, Orbitron for brand logo only */
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────────── */
+:root {
+  --bg-space:      #020818;
+  --bg-deep:       #050d2a;
+  --bg-card:       rgba(10, 15, 35, 0.9);
+  --bg-card-hover: rgba(15, 22, 50, 0.95);
+
+  --accent-gold:   #f5c842;
+  --accent-cyan:   #00e5ff;
+  --accent-green:  #39ff14;
+  --accent-purple: #a855f7;
+  --accent-orange: #ff6b35;
+  --accent-magenta:#d946ef;
+
+  --text-primary:  #ffffff;
+  --text-secondary:rgba(255,255,255,0.55);
+  --border-color:  rgba(0, 229, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+
+  --glass-shadow: 0 8px 40px rgba(0,0,0,0.7), 0 1px 0 rgba(255,255,255,0.06) inset;
+
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: var(--text-primary);
+  background-color: var(--bg-space);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Global Font Reset ────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Typography Scale ──────────────────────────────────────────────────────── */
+
+/* Page title */
+.logo-container h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Keep Orbitron only for the brand logo words */
+.logo-chemAI,
+.logo-interactive {
+  font-family: 'Orbitron', sans-serif !important;
+}
+
+/* Section headings */
+h1, h2 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+}
+
+h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.3px; }
+h4 { font-size: 15px; font-weight: 600; letter-spacing: -0.2px; }
+
+/* Body / description */
+p {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.1px;
+  line-height: 1.6;
+}
+
+/* Numbers — keep columns aligned */
+.stat-value,
+.pt-atomic-num,
+.el-big-symbol {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ─── Deep Space Background ─────────────────────────────────────────────────── */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #020818 0%, #050d2a 50%, #0a0f1e 100%);
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+/* Nebula blobs */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 40%, rgba(42, 10, 74, 0.08), transparent),
+    radial-gradient(ellipse 50% 60% at 85% 25%, rgba(10, 26, 74, 0.08), transparent),
+    radial-gradient(ellipse 40% 40% at 50% 85%, rgba(0, 229, 255, 0.03), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scanline overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Typography ────────────────────────────────────────────────────────────── */
+h1, h2, h3, h4 {
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar         { width: 5px; height: 5px; }
+::-webkit-scrollbar-track   { background: rgba(5, 10, 30, 0.4); border-radius: 4px; }
+::-webkit-scrollbar-thumb   { background: var(--accent-cyan); border-radius: 4px; opacity: 0.6; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); opacity: 1; }
+::selection                 { background: var(--accent-cyan); color: #000; }
+
+/* ─── Buttons ───────────────────────────────────────────────────────────────── */
+button {
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover:not(:disabled) {
+  border-color: rgba(0, 229, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* ─── Glass Panel ───────────────────────────────────────────────────────────── */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: var(--glass-shadow);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scanline on glass panels */
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(255,255,255,0.008) 3px,
+    rgba(255,255,255,0.008) 6px
+  );
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+/* ─── Text Gradient ─────────────────────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent-cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Page Load Animations ──────────────────────────────────────────────────── */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,229,255,0.3); }
+  50%      { box-shadow: 0 0 25px rgba(0,229,255,0.7); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-5px); }
+}
+
+/* ─── Typing Indicator ──────────────────────────────────────────────────────── */
+.typing-indicator {
+  display: flex;
+  gap: 0.3rem;
+}
+.typing-indicator span {
+  width: 8px; height: 8px;
+  background: var(--accent-cyan);
+  border-radius: 50%;
+  animation: typingBounce 1.4s infinite ease-in-out both;
+}
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+  40%           { transform: scale(1); opacity: 1; }
+}
+
+/* ─── AI Loading ────────────────────────────────────────────────────────────── */
+.ai-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--accent-cyan);
+  padding: 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
